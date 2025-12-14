@@ -1,0 +1,17 @@
+import { onRequest } from 'denofire';
+import type { RequestFunctions } from '@shared/types';
+import { test } from '@shared/utils';
+
+export default onRequest<RequestFunctions, 'test_api', { p: string }>(
+	(request, response) => {
+		console.log(`message ${request.body.message}`);
+		console.log(`params ${request.params.p}`);
+
+		response.send({
+			dataFromSharedLib: test(),
+		});
+	},
+	{
+		region: 'europe-west1',
+	},
+);

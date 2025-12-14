@@ -1,0 +1,60 @@
+{
+  "nodeModulesDir": "auto",
+  "workspace": ["./apps/functions", "./packages/utils"],
+  "lint": {
+    "rules": {
+      "tags": ["recommended"]
+    },
+    "include": ["packages/", "apps/"]
+  },
+  "fmt": {
+    "useTabs": true,
+    "lineWidth": 100,
+    "indentWidth": 2,
+    "semiColons": true,
+    "singleQuote": true,
+    "proseWrap": "preserve",
+    "include": ["packages/", "apps/"]
+  },
+  "exclude": ["node_modules", "build", "dist"],
+  "imports": {
+    "@cliffy/prompt": "jsr:@cliffy/prompt@^1.0.0-rc.8",
+    "denofire": "../denofire/src/index.ts",
+    "denofire-cli": "../denofire/src/main.ts",
+    "denofire/script": "../denofire/src/lib/types/script.ts",
+    "@cliffy/command": "jsr:@cliffy/command@^1.0.0-rc.8",
+    "@cliffy/ansi": "jsr:@cliffy/ansi@^1.0.0-rc.8",
+    "@std/fs": "jsr:@std/fs@^1.0.19",
+    "@std/path": "jsr:@std/path@^1.1.2",
+    "esbuild": "npm:esbuild@^0.21.4",
+    "@luca/esbuild-deno-loader": "jsr:@luca/esbuild-deno-loader@^0.10.3",
+    "@firebase/auth": "npm:@firebase/auth@^1.11.1",
+    "express": "npm:express@^5.1.0",
+    "zod": "npm:zod@^4.1.12",
+    "firebase-tools": "npm:firebase-tools@^14.24.1",
+    "genkit": "npm:genkit@^1.22.0",
+    "@shared/utils": "./packages/utils/src/index.ts",
+    "@shared/utils/": "./packages/utils/src/lib/",
+    "@shared/types": "./packages/types/src/index.ts",
+    "@shared/types/": "./packages/types/src/lib/",
+
+    "firebase-admin": "npm:firebase-admin@^13.6.0",
+    "firebase-admin/app": "npm:firebase-admin@^13.6.0/app",
+    "firebase-admin/app-check": "npm:firebase-admin@^13.6.0/app-check",
+    "firebase-admin/auth": "npm:firebase-admin@^13.6.0/auth",
+    "firebase-admin/firestore": "npm:firebase-admin@^13.6.0/firestore",
+    "firebase-admin/messaging": "npm:firebase-admin@^13.6.0/messaging",
+    "firebase-admin/storage": "npm:firebase-admin@^13.6.0/storage",
+    "firebase-functions/https": "npm:firebase-functions@^7.0.0/https",
+    "firebase-functions/logger": "npm:firebase-functions@^7.0.0/logger",
+    "firebase-functions": "npm:firebase-functions@^7.0.0",
+
+    "@cliffy/prompt/select": "jsr:@cliffy/prompt@^1.0.0-rc.8/select",
+    "@types/express": "npm:@types/express@^5.0.5",
+
+    "$lib/": "../denofire/src/lib/",
+    "$types": "../denofire/src/lib/types/index.ts",
+    "$commands/": "../denofire/src/lib/commands/",
+    "$configs/": "./apps/functions/src/configs/"
+  }
+}
