@@ -1,4 +1,6 @@
-import { basename, join } from '@std/path';
+import { join } from '@std/path';
+import { findProjectRoot } from '$lib/utils/common.ts';
+import { deriveFunctionName } from '$lib/utils/function_naming.ts';
 import { ensureDir } from '@std/fs';
 import { copy } from '@std/fs/copy';
 import { buildFunction } from '$lib/utils/build_utils.ts';
@@ -24,8 +26,9 @@ export async function processFunction(
 	funcPath: string,
 	options: DeployOptions,
 	environment: Record<string, string>,
+	controllersPath: string,
 ) {
-	const functionName = basename(funcPath).replace(/\.(ts|tsx|js)$/, '');
+	const functionName = deriveFunctionName(funcPath, controllersPath);
 	logger.info(`\nProcessing function: ${functionName}`);
 
 	const outputDir = join(Deno.cwd(), 'dist', functionName);
@@ -51,13 +54,15 @@ export async function processFunction(
 			funcPath,
 			functionName,
 			temporaryDirectory: temporaryDir,
+			controllersPath,
 		});
 		logger.debug('Temporary input file content:', await Deno.readTextFile(inputFile));
 
+		const projectRoot = await findProjectRoot();
 		await buildFunction({
 			inputFile,
 			outputFile,
-			configPath: join(Deno.cwd(), 'deno.json'),
+			configPath: join(projectRoot, 'deno.json'),
 			minify: options.minify,
 			sourcemap: options.sourcemap,
 		});
@@ -98,7 +103,7 @@ export async function processFunction(
 		try {
 			const dependenciesDir = join(Deno.cwd(), 'tmp', 'dependencies');
 			const outputNodeModules = join(outputDir, 'node_modules');
-			await Deno.remove(outputNodeModules, { recursive: true }).catch(() => {});
+			await Deno.remove(outputNodeModules, { recursive: true }).catch(() => { });
 			await copy(
 				join(dependenciesDir, 'node_modules'),
 				outputNodeModules,
@@ -142,17 +147,22 @@ export async function processFunction(
 	logger.debug(`> firebase ${deployArgs.join(' ')}`);
 
 	if (!options.dryRun) {
-		const command = new Deno.Command('firebase', {
-			args: deployArgs,
-			cwd: outputDir,
-		});
-		const { code, success } = await command.spawn().status;
-		if (success) {
-			logger.info(`Successfully deployed ${functionName}.`);
-			await cacheChecksumLocal(deployFunctionData);
-			return { functionName, status: 'deployed' };
-		} else {
-			logger.error(`Failed to deploy ${functionName}. Exit code: ${code}`);
+		try {
+			const command = new Deno.Command('firebase', {
+				args: deployArgs,
+				cwd: outputDir,
+			});
+			const { code, success } = await command.spawn().status;
+			if (success) {
+				logger.info(`Successfully deployed ${functionName}.`);
+				await cacheChecksumLocal(deployFunctionData);
+				return { functionName, status: 'deployed' };
+			} else {
+				logger.error(`Failed to deploy ${functionName}. Exit code: ${code}`);
+				return { functionName, status: 'failed' };
+			}
+		} catch (deployError) {
+			logger.error(`Failed to deploy ${functionName}: ${(deployError as Error).message}`);
 			return { functionName, status: 'failed' };
 		}
 	} else {

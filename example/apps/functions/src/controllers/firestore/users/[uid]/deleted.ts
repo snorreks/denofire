@@ -1,6 +1,6 @@
-import { onDeleted } from "denofire";
-import type { UserData } from "@shared/types";
+import { onDeleted } from 'denofire';
+import type { UserData } from '@shared/types';
 
 export default onDeleted<UserData>(({ data }) => {
-  console.log(`User ${data.email} created`);
+	console.log(`User ${data.email} created`);
 });

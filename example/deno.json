@@ -1,11 +1,19 @@
 {
   "nodeModulesDir": "auto",
-  "workspace": ["./apps/functions", "./packages/utils"],
+  "workspace": [
+    "./apps/functions",
+    "./packages/utils"
+  ],
   "lint": {
     "rules": {
-      "tags": ["recommended"]
+      "tags": [
+        "recommended"
+      ]
     },
-    "include": ["packages/", "apps/"]
+    "include": [
+      "packages/",
+      "apps/"
+    ]
   },
   "fmt": {
     "useTabs": true,
@@ -14,9 +22,16 @@
     "semiColons": true,
     "singleQuote": true,
     "proseWrap": "preserve",
-    "include": ["packages/", "apps/"]
+    "include": [
+      "packages/",
+      "apps/"
+    ]
   },
-  "exclude": ["node_modules", "build", "dist"],
+  "exclude": [
+    "node_modules",
+    "build",
+    "dist"
+  ],
   "imports": {
     "@cliffy/prompt": "jsr:@cliffy/prompt@^1.0.0-rc.8",
     "denofire": "../denofire/src/index.ts",
@@ -37,7 +52,6 @@
     "@shared/utils/": "./packages/utils/src/lib/",
     "@shared/types": "./packages/types/src/index.ts",
     "@shared/types/": "./packages/types/src/lib/",
-
     "firebase-admin": "npm:firebase-admin@^13.6.0",
     "firebase-admin/app": "npm:firebase-admin@^13.6.0/app",
     "firebase-admin/app-check": "npm:firebase-admin@^13.6.0/app-check",
@@ -48,13 +62,9 @@
     "firebase-functions/https": "npm:firebase-functions@^7.0.0/https",
     "firebase-functions/logger": "npm:firebase-functions@^7.0.0/logger",
     "firebase-functions": "npm:firebase-functions@^7.0.0",
-
     "@cliffy/prompt/select": "jsr:@cliffy/prompt@^1.0.0-rc.8/select",
     "@types/express": "npm:@types/express@^5.0.5",
-
     "$lib/": "../denofire/src/lib/",
-    "$types": "../denofire/src/lib/types/index.ts",
-    "$commands/": "../denofire/src/lib/commands/",
-    "$configs/": "./apps/functions/src/configs/"
+    "$types": "../denofire/src/lib/types/index.ts"
   }
 }

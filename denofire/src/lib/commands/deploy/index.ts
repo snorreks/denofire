@@ -87,7 +87,7 @@ export const deployCommand = new Command()
 		const results = (
 			await runFunctions(
 				functionFiles.map((path) =>
-					() => processFunction(path, options, environment)
+					() => processFunction(path, options, environment, functionsPath)
 				),
 				options.concurrency,
 			)
@@ -103,6 +103,7 @@ export const deployCommand = new Command()
 			functionFiles,
 			options,
 			environment,
+			functionsPath,
 		);
 
 		if (failedFunctions.length > 0) {

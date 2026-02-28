@@ -1,4 +1,4 @@
-import { onSchedule } from "denofire";
+import { onSchedule } from 'denofire';
 
 export default onSchedule(
 	(context) => {

@@ -1,10 +1,10 @@
 {
-  "name": "@denofire/utils",
-  "nodeModulesDir": "auto",
-  "version": "0.1.0",
+  "name": "@snorreks/denofire",
+  "version": "1.0.0",
   "exports": {
     ".": "./src/index.ts",
-    "./cli": "./src/main.ts"
+    "./cli": "./src/main.ts",
+    "./script": "./src/lib/types/script.ts"
   },
   "tasks": {
     "check": "deno check",
@@ -13,7 +13,9 @@
   },
   "lint": {
     "rules": {
-      "tags": ["recommended"]
+      "tags": [
+        "recommended"
+      ]
     }
   },
   "fmt": {
@@ -23,7 +25,9 @@
     "semiColons": true,
     "singleQuote": true,
     "proseWrap": "preserve",
-    "include": ["src"]
+    "include": [
+      "src"
+    ]
   },
   "imports": {
     "@cliffy/ansi": "jsr:@cliffy/ansi@^1.0.0-rc.8",

@@ -24,6 +24,7 @@ export type RequestFunctions = {
     {
       flavor?: string;
       dataFromSharedLib: string;
+      test: string;
     },
   ];
 };

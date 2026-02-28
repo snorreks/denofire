@@ -9,6 +9,7 @@ export default onRequest<RequestFunctions, 'test_api', { p: string }>(
 
 		response.send({
 			dataFromSharedLib: test(),
+			test: 'test',
 		});
 	},
 	{

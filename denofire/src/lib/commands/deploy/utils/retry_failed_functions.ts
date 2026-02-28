@@ -1,6 +1,6 @@
-import { basename } from '@std/path';
 import { runFunctions } from '$lib/utils/run-functions.ts';
 import { logger } from '$lib/utils/logger.ts';
+import { deriveFunctionName } from '$lib/utils/function_naming.ts';
 import type { DeployOptions } from './options.ts';
 import { processFunction } from './process_function.ts';
 
@@ -16,6 +16,7 @@ export async function retryFailedFunctions(
 	functionFiles: string[],
 	options: DeployOptions,
 	environment: Record<string, string>,
+	controllersPath: string,
 ) {
 	if (
 		failedFunctions.length > 0 &&
@@ -27,13 +28,13 @@ Retrying ${failedFunctions.length} failed functions...`);
 		for (let i = 0; i < options.retryAmount; i++) {
 			logger.warn(`Retry attempt ${i + 1}/${options.retryAmount}`);
 			const retryFiles = functionFiles.filter((file) => {
-				const functionName = basename(file).replace(/\.(ts|tsx|js)$/, '');
+				const functionName = deriveFunctionName(file, controllersPath);
 				return failedFunctions.some((f) => f.functionName === functionName);
 			});
 			const retryResults = (
 				await runFunctions(
 					retryFiles.map((path) =>
-						() => processFunction(path, options, environment)
+						() => processFunction(path, options, environment, controllersPath)
 					),
 					options.concurrency,
 				)

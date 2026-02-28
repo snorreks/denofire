@@ -1,5 +1,6 @@
 import { join, relative } from '@std/path';
 import { logger } from '$lib/utils/logger.ts';
+import { extractDocumentPath, extractDatabaseRef } from '$lib/utils/function_naming.ts';
 import {
 	createSourceFile,
 	Expression,
@@ -21,6 +22,7 @@ interface BuildFunctionData {
 	functionName: string;
 	funcPath: string;
 	temporaryDirectory: string;
+	controllersPath: string;
 }
 
 export async function createTemporaryIndexFunctionFile(
@@ -93,6 +95,19 @@ async function toDeployIndexCode(
 	const importPath = relative(temporaryDirectory, funcPath).replaceAll('\\', '/')
 		.replace(/\.(ts|js)$/, '') + '.ts';
 	logger.debug('Generated importPath:', importPath);
+
+	// For Firestore and Database triggers, extract the document/ref path from folder structure
+	if (rootFunctionBuilder === 'firestore') {
+		const documentPath = extractDocumentPath(funcPath, buildFunctionData.controllersPath);
+		if (documentPath) {
+			options['document'] = documentPath;
+		}
+	} else if (rootFunctionBuilder === 'database') {
+		const refPath = extractDatabaseRef(funcPath, buildFunctionData.controllersPath);
+		if (refPath) {
+			options['ref'] = refPath;
+		}
+	}
 
 	const optionsCode = toOptionsCode(options);
 
@@ -239,20 +254,18 @@ const toOptionsCode = (options: { [key: string]: unknown }): string => {
 	let optionsCode = '{';
 	for (const [key, value] of Object.entries(options)) {
 		if (Array.isArray(value)) {
-			optionsCode += `'${key}': [${
-				value
-					.map((v) => `${typeof v === 'string' ? `'${v}'` : v}`)
-					.join(',')
-			}],`;
+			optionsCode += `'${key}': [${value
+				.map((v) => `${typeof v === 'string' ? `'${v}'` : v}`)
+				.join(',')
+				}],`;
 			continue;
 		}
 
 		if (typeof value === 'object') {
-			optionsCode += `'${key}': ${
-				toOptionsCode(
-					value as { [key: string]: unknown },
-				)
-			},`;
+			optionsCode += `'${key}': ${toOptionsCode(
+				value as { [key: string]: unknown },
+			)
+				},`;
 			continue;
 		}
 
