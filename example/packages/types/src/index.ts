@@ -1,4 +1,4 @@
-import type { CoreData } from "denofire";
+import type { CoreData } from 'bunfire';
 
 export interface UserData extends CoreData {
   email: string;

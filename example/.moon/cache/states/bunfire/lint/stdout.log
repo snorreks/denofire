@@ -1,0 +1,7 @@
+Skipped 27 suggested fixes.
+If you wish to apply the suggested (unsafe) fixes, use the command biome check --fix --unsafe
+
+The number of diagnostics exceeds the number allowed by Biome.
+Diagnostics not shown: 81.
+Checked 50 files in 29ms. No fixes applied.
+Found 101 errors.

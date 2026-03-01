@@ -1,0 +1,34 @@
+[
+  {
+    "command": "bun",
+    "args": ["build", "bunfire", "run"],
+    "deps": {},
+    "env": {},
+    "inputs": {
+      ".moon/toolchain.yml": "2f0a26ebbe9886bf7ce66a88c8aea3656d7ec4ba",
+      ".moon/workspace.yml": "c98a38e04cd8aa06d134e45a00cae6e90286d661",
+      "apps/functions/bunfire.json": "b81f41190851101bb212213cbc7beaff2229fa75",
+      "apps/functions/src/configs/app.ts": "49b35ac299856053e49270d94a42e188cc5c2abe",
+      "apps/functions/src/configs/auth.ts": "2c613a0310e0e9cfd33fe696206e6dcb3e8e28d5",
+      "apps/functions/src/configs/bucket.ts": "8ffa298d6f497917b235b7e0694e840e84db4ef1",
+      "apps/functions/src/configs/database.ts": "fa43db1edeae134647149dd69fb7ddc8d9ced520",
+      "apps/functions/src/configs/environment.ts": "4804aacc663ad9de3c018daf146e1279cb4bb17a",
+      "apps/functions/src/configs/fcm.ts": "0b09b909347ea5b311aad12df3914a4f9b42bc73",
+      "apps/functions/src/configs/firestore.ts": "a824cb703748be3b68b0694050aea99afbe6fefc",
+      "apps/functions/src/configs/realtime-database.ts": "98701d929050be05cf85dc57565a963f4ed579ba",
+      "apps/functions/src/controllers/api/test_api.ts": "b235ab0549f06af1cf342805f7dd18e9833302b4",
+      "apps/functions/src/controllers/api/test_api_test.ts": "4b92a3553073ef39241e5bfd65f54676338d4d82",
+      "apps/functions/src/controllers/callable/test_callable.ts": "000d495d205cc0002b46a47dbe021f8471c91b81",
+      "apps/functions/src/controllers/firestore/users/[uid]/created.ts": "e859fc970334f375f685a3d8bc02739b8e093f41",
+      "apps/functions/src/controllers/firestore/users/[uid]/deleted.ts": "f424519e59d4d5656b87371a4f059796bbe09b8a",
+      "apps/functions/src/controllers/firestore/users/[uid]/updated.ts": "f6372d3b4422e9c7de3e3362ee1ac861e48056c3",
+      "apps/functions/src/controllers/scheduler/daily.ts": "4a9a226c12d23dd31300debd731f28f544b0e0a5"
+    },
+    "inputEnv": {},
+    "outputs": [],
+    "projectDeps": [],
+    "target": "functions:build",
+    "toolchains": ["system"],
+    "version": "3"
+  }
+]

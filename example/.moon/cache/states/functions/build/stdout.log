@@ -1,0 +1,22 @@
+[1m[32mStarting build with esbuild...[39m[22m
+Options: { outputDirectory: [32m'dist'[39m }
+[1m[36mFound 6 functions to build.[39m[22m
+Building function: [1m[33mtest_api[39m[22m
+Output file: /home/sonny/Development/Projects/passion/denofire/example/apps/functions/dist/test_api/src/index.js
+[32mSuccessfully built test_api.[39m
+Building function: [1m[33mtest_callable[39m[22m
+Output file: /home/sonny/Development/Projects/passion/denofire/example/apps/functions/dist/test_callable/src/index.js
+[32mSuccessfully built test_callable.[39m
+Building function: [1m[33mcreated[39m[22m
+Output file: /home/sonny/Development/Projects/passion/denofire/example/apps/functions/dist/created/src/index.js
+[32mSuccessfully built created.[39m
+Building function: [1m[33mdeleted[39m[22m
+Output file: /home/sonny/Development/Projects/passion/denofire/example/apps/functions/dist/deleted/src/index.js
+[32mSuccessfully built deleted.[39m
+Building function: [1m[33mupdated[39m[22m
+Output file: /home/sonny/Development/Projects/passion/denofire/example/apps/functions/dist/updated/src/index.js
+[32mSuccessfully built updated.[39m
+Building function: [1m[33mdaily[39m[22m
+Output file: /home/sonny/Development/Projects/passion/denofire/example/apps/functions/dist/daily/src/index.js
+[32mSuccessfully built daily.[39m
+[1m[32mBuild complete![39m[22m

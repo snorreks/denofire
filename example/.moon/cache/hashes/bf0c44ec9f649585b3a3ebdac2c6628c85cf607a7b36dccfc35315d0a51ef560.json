@@ -1,0 +1,19 @@
+[
+  {
+    "projects": {
+      "functions": { "source": "apps/functions" },
+      "types": { "source": "packages/types" },
+      "utils": { "source": "packages/utils" }
+    },
+    "configs": {
+      ".moon/toolchain.yml": "2f0a26ebbe9886bf7ce66a88c8aea3656d7ec4ba",
+      ".moon/workspace.yml": "c98a38e04cd8aa06d134e45a00cae6e90286d661",
+      "apps/functions/moon.yml": "5dc2f38b34bae9105d354c5f2b3f3fbaf9558a43",
+      "packages/types/moon.yml": "49a87a324ca2ff5638b6892ac7cba5e00e81dd0b",
+      "packages/utils/moon.yml": "49a87a324ca2ff5638b6892ac7cba5e00e81dd0b"
+    },
+    "env": { "MOON_OUTPUT_STYLE": "", "MOON_RETRY_COUNT": "" },
+    "inDocker": false,
+    "version": "2.0.3"
+  }
+]

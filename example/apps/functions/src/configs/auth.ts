@@ -5,8 +5,8 @@ import { getApp } from './app.ts';
 let _auth: Auth | undefined;
 
 export const getAuth = () => {
-	if (!_auth) {
-		_auth = fbGetAuth(getApp());
-	}
-	return _auth;
+  if (!_auth) {
+    _auth = fbGetAuth(getApp());
+  }
+  return _auth;
 };

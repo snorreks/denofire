@@ -24,76 +24,67 @@ const ENV_DEST_PATH = new URL('./dist/.env', import.meta.url);
  * Ensures the 'dist' and 'dist/src' directories exist.
  */
 async function setupDirectories(): Promise<void> {
-	console.log('Ensuring output directories exist...');
-	await ensureDir(DIST_DIR.pathname);
-	await ensureDir(DIST_SRC_DIR.pathname);
+  console.log('Ensuring output directories exist...');
+  await ensureDir(DIST_DIR.pathname);
+  await ensureDir(DIST_SRC_DIR.pathname);
 }
 
 /**
  * Creates the 'dist/firebase.json' file.
  */
 async function createFirebaseConfig(): Promise<void> {
-	const firebaseJsonPath = new URL('./dist/firebase.json', import.meta.url);
-	const firebaseJsonContent = {
-		functions: {
-			source: '.', // Tells Firebase to look in this dir
-		},
-	};
-	await Deno.writeTextFile(
-		firebaseJsonPath.pathname,
-		JSON.stringify(firebaseJsonContent, null, 2),
-	);
-	console.log('Created dist/firebase.json');
+  const firebaseJsonPath = new URL('./dist/firebase.json', import.meta.url);
+  const firebaseJsonContent = {
+    functions: {
+      source: '.', // Tells Firebase to look in this dir
+    },
+  };
+  await Deno.writeTextFile(firebaseJsonPath.pathname, JSON.stringify(firebaseJsonContent, null, 2));
+  console.log('Created dist/firebase.json');
 }
 
 /**
  * Creates the 'dist/package.json' file required by Firebase Node.js runtime.
  */
 async function createPackageJson(): Promise<void> {
-	const packageJsonPath = new URL('./dist/package.json', import.meta.url);
-	const packageJsonContent = {
-		type: 'module',
-		main: 'src/index.js', // Points to our bundled output
-		engines: {
-			node: '22', // Specify Node.js 22
-		},
-		dependencies: {
-			'firebase-admin': '^13.5.0',
-			'firebase-functions': '^6.6.0',
-		},
-	};
-	await Deno.writeTextFile(
-		packageJsonPath.pathname,
-		JSON.stringify(packageJsonContent, null, 2),
-	);
-	console.log('Created dist/package.json');
+  const packageJsonPath = new URL('./dist/package.json', import.meta.url);
+  const packageJsonContent = {
+    type: 'module',
+    main: 'src/index.js', // Points to our bundled output
+    engines: {
+      node: '22', // Specify Node.js 22
+    },
+    dependencies: {
+      'firebase-admin': '^13.5.0',
+      'firebase-functions': '^6.6.0',
+    },
+  };
+  await Deno.writeTextFile(packageJsonPath.pathname, JSON.stringify(packageJsonContent, null, 2));
+  console.log('Created dist/package.json');
 }
 
 /**
  * Bundles the Deno source code into a single ES module for Node.js.
  */
 async function bundleCode(): Promise<void> {
-	console.log(`Bundling ${INPUT_FILE.pathname}...`);
+  console.log(`Bundling ${INPUT_FILE.pathname}...`);
 
-	const result = await Deno.bundle({
-		external: [
-			'firebase-admin',
-			'firebase-functions',
-		],
-		// minify: true,
-		// inlineImports: false,
-		// sourcemap: 'external',
-		// packages: 'bundle',
-		// format: 'esm',
-		// platform: 'deno',
-		// write: true,
-		// codeSplitting: false,
-		entrypoints: [INPUT_FILE.pathname],
-		// outputDir: DIST_SRC_DIR.pathname,
-		outputPath: OUTPUT_FILE.pathname,
-	});
+  const result = await Deno.bundle({
+    external: ['firebase-admin', 'firebase-functions'],
+    // minify: true,
+    // inlineImports: false,
+    // sourcemap: 'external',
+    // packages: 'bundle',
+    // format: 'esm',
+    // platform: 'deno',
+    // write: true,
+    // codeSplitting: false,
+    entrypoints: [INPUT_FILE.pathname],
+    // outputDir: DIST_SRC_DIR.pathname,
+    outputPath: OUTPUT_FILE.pathname,
+  });
 
-	console.log('Bundle success:', result.success);
+  console.log('Bundle success:', result.success);
 }
 
 /**
@@ -108,26 +99,20 @@ async function bundleCode(): Promise<void> {
  * `firebase functions:config:set my_service.key="SECRET_VALUE"`
  */
 async function copyEnvFile(): Promise<void> {
-	console.warn(
-		'🚨 WARNING: Copying .env file. This is NOT recommended for production!',
-	);
-	console.warn(
-		'Consider using `firebase functions:config:set` for secrets.',
-	);
-	try {
-		await copy(ENV_SOURCE_PATH.pathname, ENV_DEST_PATH.pathname, {
-			overwrite: true,
-		});
-		console.log('Copied .env file to dist/');
-	} catch (error) {
-		if (error instanceof Deno.errors.NotFound) {
-			console.warn(
-				`Could not find .env file at ${ENV_SOURCE_PATH.pathname}, skipping copy.`,
-			);
-		} else {
-			throw error;
-		}
-	}
+  console.warn('🚨 WARNING: Copying .env file. This is NOT recommended for production!');
+  console.warn('Consider using `firebase functions:config:set` for secrets.');
+  try {
+    await copy(ENV_SOURCE_PATH.pathname, ENV_DEST_PATH.pathname, {
+      overwrite: true,
+    });
+    console.log('Copied .env file to dist/');
+  } catch (error) {
+    if (error instanceof Deno.errors.NotFound) {
+      console.warn(`Could not find .env file at ${ENV_SOURCE_PATH.pathname}, skipping copy.`);
+    } else {
+      throw error;
+    }
+  }
 }
 
 await setupDirectories();

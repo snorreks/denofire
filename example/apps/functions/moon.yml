@@ -1,0 +1,49 @@
+# https://moonrepo.dev/docs/config/project
+$schema: "https://moonrepo.dev/schemas/project.json"
+
+tasks:
+  build:
+    command: 'node_modules/.bin/bunfire build'
+    inputs:
+      - "src/**/*"
+      - "bunfire.json"
+    options:
+      cache: false
+
+  deploy:
+    command: 'node_modules/.bin/bunfire deploy'
+    inputs:
+      - "src/**/*"
+      - "bunfire.json"
+    options:
+      cache: false
+
+  delete:
+    command: 'node_modules/.bin/bunfire delete'
+    inputs:
+      - "src/**/*"
+      - "bunfire.json"
+    options:
+      cache: false
+
+  emulate:
+    command: 'node_modules/.bin/bunfire emulate'
+    inputs:
+      - "src/**/*"
+      - "bunfire.json"
+    options:
+      cache: false
+      persistent: true
+
+  rules:
+    command: 'node_modules/.bin/bunfire rules'
+    options:
+      cache: false
+
+  scripts:
+    command: 'node_modules/.bin/bunfire scripts'
+    inputs:
+      - "src/**/*"
+      - "bunfire.json"
+    options:
+      cache: false

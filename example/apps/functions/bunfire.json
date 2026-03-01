@@ -1,0 +1,11 @@
+{
+  "flavors": {
+    "development": "aikami-prod",
+    "production": "aikami-prod"
+  },
+  "region": "us-central1",
+  "functionsDirectory": "src/controllers",
+  "scriptsDirectory": "scripts",
+  "minify": false,
+  "nodeVersion": "20"
+}
