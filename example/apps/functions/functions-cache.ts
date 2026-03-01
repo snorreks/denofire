@@ -1,10 +1,9 @@
+import axios from 'axios';
 import type {
   FunctionsCache,
   FunctionsCacheFetch,
   FunctionsCacheUpdate,
 } from 'nx-cloud-functions-deployer';
-
-import axios from 'axios';
 
 const baseURL = 'https://api.jsonbin.io/v3/b';
 

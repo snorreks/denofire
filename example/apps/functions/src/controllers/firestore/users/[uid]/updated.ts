@@ -1,5 +1,5 @@
-import { onUpdated } from 'bunfire';
 import type { UserData } from '@shared/types';
+import { onUpdated } from '@snorreks/firestack';
 
 export default onUpdated<UserData>(({ data }) => {
   const beforeUser = data.before;

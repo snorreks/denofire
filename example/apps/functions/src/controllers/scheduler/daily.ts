@@ -1,4 +1,4 @@
-import { onSchedule } from 'bunfire';
+import { onSchedule } from '@snorreks/firestack';
 
 export default onSchedule(
   (context) => {
@@ -8,5 +8,5 @@ export default onSchedule(
     schedule: 'every day 00:00',
     timeoutSeconds: 540,
     memory: '1GiB',
-  },
+  }
 );

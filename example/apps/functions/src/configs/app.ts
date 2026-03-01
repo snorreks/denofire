@@ -1,3 +1,4 @@
+import process from 'node:process';
 import {
   type AppOptions,
   cert,
@@ -5,7 +6,6 @@ import {
   initializeApp,
   type ServiceAccount,
 } from 'firebase-admin/app';
-import process from 'node:process';
 
 const parseServiceAccount = (serviceAccountString: string): ServiceAccount => {
   try {

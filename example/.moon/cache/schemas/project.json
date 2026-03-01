@@ -174,12 +174,21 @@
     "DependencyScope": {
       "description": "The relationship scope of a dependency.",
       "type": "string",
-      "enum": ["build", "development", "peer", "production", "root"]
+      "enum": [
+        "build",
+        "development",
+        "peer",
+        "production",
+        "root"
+      ]
     },
     "DependencySource": {
       "description": "The source where the dependency comes from. Either explicitly defined in configuration, or implicitly derived from source files.",
       "type": "string",
-      "enum": ["explicit", "implicit"]
+      "enum": [
+        "explicit",
+        "implicit"
+      ]
     },
     "DockerFileConfig": {
       "description": "Configures Dockerfile generation. When configured at the workspace-level, applies to all projects, but can be overridden at the project-level.",
@@ -328,7 +337,14 @@
     "FileGroupInputFormat": {
       "description": "Available formats to resolve the file group into.",
       "type": "string",
-      "enum": ["static", "dirs", "envs", "files", "globs", "root"]
+      "enum": [
+        "static",
+        "dirs",
+        "envs",
+        "files",
+        "globs",
+        "root"
+      ]
     },
     "FileInput": {
       "description": "A file path input.",
@@ -839,7 +855,14 @@
         }
       },
       "additionalProperties": {
-        "type": ["boolean", "object", "array", "number", "string", "integer"]
+        "type": [
+          "boolean",
+          "object",
+          "array",
+          "number",
+          "string",
+          "integer"
+        ]
       }
     },
     "ProjectToolchainEntry": {
@@ -972,7 +995,14 @@
     "StackType": {
       "description": "The technology stack of the project, for categorizing.",
       "type": "string",
-      "enum": ["backend", "data", "frontend", "infrastructure", "systems", "unknown"]
+      "enum": [
+        "backend",
+        "data",
+        "frontend",
+        "infrastructure",
+        "systems",
+        "unknown"
+      ]
     },
     "TaskArgs": {
       "description": "Configures a command and its arguments to execute.",
@@ -1281,12 +1311,21 @@
     "TaskMergeStrategy": {
       "description": "The strategy in which to merge a specific task option.",
       "type": "string",
-      "enum": ["append", "prepend", "preserve", "replace"]
+      "enum": [
+        "append",
+        "prepend",
+        "preserve",
+        "replace"
+      ]
     },
     "TaskOperatingSystem": {
       "description": "The operating system in which to only run this task on.",
       "type": "string",
-      "enum": ["linux", "macos", "windows"]
+      "enum": [
+        "linux",
+        "macos",
+        "windows"
+      ]
     },
     "TaskOptionAffectedFilesConfig": {
       "description": "Expanded information about affected files handling.",
@@ -1301,7 +1340,10 @@
             },
             {
               "type": "string",
-              "enum": ["args", "env"]
+              "enum": [
+                "args",
+                "env"
+              ]
             }
           ]
         },
@@ -1330,7 +1372,10 @@
             },
             {
               "type": "string",
-              "enum": ["args", "env"]
+              "enum": [
+                "args",
+                "env"
+              ]
             }
           ]
         },
@@ -1394,7 +1439,10 @@
                 },
                 {
                   "type": "string",
-                  "enum": ["local", "remote"]
+                  "enum": [
+                    "local",
+                    "remote"
+                  ]
                 }
               ]
             },
@@ -1697,7 +1745,12 @@
                 },
                 {
                   "type": "string",
-                  "enum": ["always", "affected", "only", "skip"]
+                  "enum": [
+                    "always",
+                    "affected",
+                    "only",
+                    "skip"
+                  ]
                 }
               ]
             },
@@ -1765,32 +1818,68 @@
     "TaskOutputStyle": {
       "description": "The style in which task output will be printed to the console.",
       "type": "string",
-      "enum": ["buffer", "buffer-only-failure", "hash", "none", "stream"]
+      "enum": [
+        "buffer",
+        "buffer-only-failure",
+        "hash",
+        "none",
+        "stream"
+      ]
     },
     "TaskPreset": {
       "description": "Preset options to inherit.",
       "type": "string",
-      "enum": ["utility", "server"]
+      "enum": [
+        "utility",
+        "server"
+      ]
     },
     "TaskPriority": {
       "description": "The priority levels a task can be bucketed into when running in the action pipeline.",
       "type": "string",
-      "enum": ["critical", "high", "normal", "low"]
+      "enum": [
+        "critical",
+        "high",
+        "normal",
+        "low"
+      ]
     },
     "TaskType": {
       "description": "The type of task.",
       "type": "string",
-      "enum": ["build", "run", "test"]
+      "enum": [
+        "build",
+        "run",
+        "test"
+      ]
     },
     "TaskUnixShell": {
       "description": "A list of available shells on Unix.",
       "type": "string",
-      "enum": ["bash", "elvish", "fish", "ion", "murex", "nu", "pwsh", "xonsh", "zsh"]
+      "enum": [
+        "bash",
+        "elvish",
+        "fish",
+        "ion",
+        "murex",
+        "nu",
+        "pwsh",
+        "xonsh",
+        "zsh"
+      ]
     },
     "TaskWindowsShell": {
       "description": "A list of available shells on Windows.",
       "type": "string",
-      "enum": ["bash", "elvish", "fish", "murex", "nu", "pwsh", "xonsh"]
+      "enum": [
+        "bash",
+        "elvish",
+        "fish",
+        "murex",
+        "nu",
+        "pwsh",
+        "xonsh"
+      ]
     },
     "ToolchainPluginConfig": {
       "description": "Configures an individual toolchain.",
@@ -1832,7 +1921,14 @@
         }
       },
       "additionalProperties": {
-        "type": ["boolean", "object", "array", "number", "string", "integer"]
+        "type": [
+          "boolean",
+          "object",
+          "array",
+          "number",
+          "string",
+          "integer"
+        ]
       }
     },
     "ToolchainPluginVersionFrom": {

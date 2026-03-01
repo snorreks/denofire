@@ -1,4 +1,4 @@
-import type { ScriptFunction } from 'bunfire';
+import type { ScriptFunction } from '@snorreks/firestack';
 
 export default (async () => {
   const url = 'https://test-api-cnvwdepuza-ew.a.run.app';

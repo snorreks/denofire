@@ -3,47 +3,55 @@ $schema: "https://moonrepo.dev/schemas/project.json"
 
 tasks:
   build:
-    command: 'node_modules/.bin/bunfire build'
+    command: 'node_modules/.bin/firestack build'
     inputs:
       - "src/**/*"
-      - "bunfire.json"
+      - "firestack.json"
     options:
       cache: false
 
   deploy:
-    command: 'node_modules/.bin/bunfire deploy'
+    command: 'node_modules/.bin/firestack deploy'
     inputs:
       - "src/**/*"
-      - "bunfire.json"
+      - "firestack.json"
     options:
       cache: false
 
   delete:
-    command: 'node_modules/.bin/bunfire delete'
+    command: 'node_modules/.bin/firestack delete'
     inputs:
       - "src/**/*"
-      - "bunfire.json"
+      - "firestack.json"
     options:
       cache: false
 
   emulate:
-    command: 'node_modules/.bin/bunfire emulate'
+    command: 'node_modules/.bin/firestack emulate'
     inputs:
       - "src/**/*"
-      - "bunfire.json"
+      - "firestack.json"
     options:
       cache: false
       persistent: true
 
   rules:
-    command: 'node_modules/.bin/bunfire rules'
+    command: 'node_modules/.bin/firestack rules'
+    inputs:
+      - "src/**/*"
+      - "firestack.json"
     options:
       cache: false
 
   scripts:
-    command: 'node_modules/.bin/bunfire scripts'
+    command: 'node_modules/.bin/firestack scripts'
     inputs:
       - "src/**/*"
-      - "bunfire.json"
+      - "firestack.json"
+    options:
+      cache: false
+
+  logs:
+    command: 'node_modules/.bin/firestack logs'
     options:
       cache: false

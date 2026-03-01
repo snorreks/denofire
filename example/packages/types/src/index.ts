@@ -1,4 +1,4 @@
-import type { CoreData } from 'bunfire';
+import type { CoreData } from '@snorreks/firestack';
 
 export interface UserData extends CoreData {
   email: string;

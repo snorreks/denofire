@@ -1,6 +1,6 @@
-import { onRequest } from 'bunfire';
 import type { RequestFunctions } from '@shared/types';
 import { test } from '@shared/utils';
+import { onRequest } from '@snorreks/firestack';
 
 export default onRequest<RequestFunctions, 'test_api', { p: string }>(
   (request, response) => {
@@ -14,5 +14,5 @@ export default onRequest<RequestFunctions, 'test_api', { p: string }>(
   },
   {
     region: 'europe-west1',
-  },
+  }
 );
