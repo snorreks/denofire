@@ -2,6 +2,7 @@ import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { Command } from 'commander';
 import { execa } from 'execa';
+import prompts from 'prompts';
 import { cwdDir, exitCode, readDir, readTextFile } from '../node-shim.js';
 import { findProjectRoot } from '../utils/common.js';
 import { getScriptEnvironment } from '../utils/env.js';
@@ -121,12 +122,18 @@ export const scriptsCommand = new Command('scripts')
         selectedScriptName = scriptFiles[0];
         logger.info(`Running single script: ${selectedScriptName}`);
       } else {
-        logger.info('Available scripts:');
-        for (const script of scriptFiles) {
-          logger.info(`  - ${script}`);
+        const response = await prompts({
+          type: 'select',
+          name: 'script',
+          message: 'Please select a script to run:',
+          choices: scriptFiles.map(script => ({ title: script, value: script })),
+        });
+
+        if (!response.script) {
+          logger.warn('No script selected. Exiting.');
+          return;
         }
-        logger.warn('Please specify a script name: firestack scripts <script-name>');
-        return;
+        selectedScriptName = response.script;
       }
     }
 

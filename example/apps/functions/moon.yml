@@ -44,14 +44,17 @@ tasks:
       cache: false
 
   scripts:
-    command: 'node_modules/.bin/firestack scripts'
-    inputs:
-      - "src/**/*"
-      - "firestack.json"
+    script: 'node_modules/.bin/firestack scripts'
     options:
       cache: false
+      interactive: true
 
   logs:
     command: 'node_modules/.bin/firestack logs'
+    options:
+      cache: false
+
+  check-path:
+    script: 'bun --version && which bun && env'
     options:
       cache: false

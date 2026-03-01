@@ -28,10 +28,11 @@
     "prompts": "^2.4.2"
   },
   "devDependencies": {
+    "@biomejs/biome": "^2.4.4",
     "@types/express": "^5.0.6",
     "@types/node": "^25.3.3",
-    "typescript": "^5.9.3",
-    "@biomejs/biome": "^2.4.4"
+    "@types/prompts": "^2.4.9",
+    "typescript": "^5.9.3"
   },
   "keywords": [
     "firebase",
