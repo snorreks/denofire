@@ -7,6 +7,12 @@ dist
 tsconfig.tsbuildinfo
 *.orig
 
+.cache
+.cache/*
+**/.cache
+**/.cache/*
+**/.cache/**/*
+
 **/src/**/*.js
 **/src/**/*.js.map
 .nx
